@@ -3,49 +3,39 @@
 
 export const profile = {
   name: 'Rajdeep Banik',
-  role: 'Developer & lifelong learner',
+  photo: 'profile.png', // file in the public/ folder
+  role: 'Software Engineer at Fanatics',
   tagline:
-    'I build things for the web and write about what I learn along the way.',
+    'I turn ideas into software people enjoy using, and I never stop building, learning and exploring along the way.',
   location: 'Your city, Country',
-  email: 'you@example.com',
+  email: '', // add an address here to show a "Say hello" button
   github: 'https://github.com/rbanik2212',
-  linkedin: 'https://www.linkedin.com/in/your-profile',
+  linkedin: 'https://www.linkedin.com/in/rajdeep-banik-90a086205',
 }
 
 export const about = [
-  "Hi! I'm Rajdeep. This is my corner of the internet where I share the projects I'm working on and the things I'm learning.",
-  'Replace this paragraph with a short story about you: what you do, what excites you, and what you are looking for next.',
+  "Hi, I'm Rajdeep! I'm a software engineer with a real passion for building things, from production systems at work to fun experiments on the weekend.",
+  "My journey began at General Motors, where I spent two years building software at one of the world's largest automakers. Two years ago I joined Fanatics, where I now help create the technology that connects sports fans with the teams and moments they love.",
+  "When I'm not at work, you'll find me tinkering with side projects, exploring new tools and frameworks, and learning by doing. This website is one of those projects.",
 ]
 
 export const skills = [
-  'JavaScript',
-  'React',
-  'HTML & CSS',
+  'Java',
+  'Spring Boot',
   'Python',
-  'Git & GitHub',
-  'Node.js',
+  'AWS',
+  'Terraform',
+  'Docker',
+  'Kubernetes',
 ]
 
-export const projects = [
-  {
-    title: 'This portfolio',
-    description:
-      'A personal site built with React and Vite, deployed to GitHub Pages with GitHub Actions.',
-    tags: ['React', 'Vite', 'GitHub Pages'],
-    link: 'https://github.com/rbanik2212/rbanik2212.github.io',
-  },
-  {
-    title: 'Project two',
-    description:
-      'Describe what the project does, the problem it solves and what you learned building it.',
-    tags: ['Python'],
-    link: '',
-  },
-  {
-    title: 'Project three',
-    description:
-      'Another project. Keep descriptions to one or two sentences so the cards stay tidy.',
-    tags: ['JavaScript'],
-    link: '',
-  },
-]
+// Projects are hidden while this list is empty. Add entries like this
+// one to show the Projects section again:
+//
+//   {
+//     title: 'Project name',
+//     description: 'One or two sentences on what it does.',
+//     tags: ['Java', 'AWS'],
+//     link: 'https://github.com/rbanik2212/project',
+//   },
+export const projects = []

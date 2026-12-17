@@ -8,7 +8,7 @@ function Nav() {
       </a>
       <nav>
         <a href="#about">About</a>
-        <a href="#projects">Projects</a>
+        {projects.length > 0 && <a href="#projects">Projects</a>}
         <a href="#contact">Contact</a>
       </nav>
     </header>
@@ -18,13 +18,25 @@ function Nav() {
 function Hero() {
   return (
     <section id="top" className="hero">
+      {profile.photo && (
+        <img
+          className="avatar"
+          src={`${import.meta.env.BASE_URL}${profile.photo}`}
+          alt={`Photo of ${profile.name}`}
+          width="120"
+          height="120"
+        />
+      )}
       <p className="eyebrow">Hello, I'm</p>
       <h1>{profile.name}</h1>
       <h2>{profile.role}</h2>
       <p className="lead">{profile.tagline}</p>
       <div className="actions">
-        <a className="btn primary" href="#projects">
-          See my work
+        <a
+          className="btn primary"
+          href={projects.length > 0 ? '#projects' : '#about'}
+        >
+          {projects.length > 0 ? 'See my work' : 'About me'}
         </a>
         <a className="btn" href="#contact">
           Get in touch
@@ -81,11 +93,22 @@ function Contact() {
     <section id="contact" className="section contact">
       <h3 className="section-title">Contact</h3>
       <p>
-        Have a question or want to work together? My inbox is open.
+        Have a question or want to work together? I'd love to hear from you.
       </p>
-      <a className="btn primary" href={`mailto:${profile.email}`}>
-        Say hello
-      </a>
+      {profile.email ? (
+        <a className="btn primary" href={`mailto:${profile.email}`}>
+          Say hello
+        </a>
+      ) : (
+        <a
+          className="btn primary"
+          href={profile.linkedin}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Connect on LinkedIn
+        </a>
+      )}
       <div className="links">
         <a href={profile.github} target="_blank" rel="noreferrer">
           GitHub
@@ -105,7 +128,7 @@ export default function App() {
       <main>
         <Hero />
         <About />
-        <Projects />
+        {projects.length > 0 && <Projects />}
         <Contact />
       </main>
       <footer>
