@@ -1,5 +1,45 @@
 import { profile, about, skills, projects } from './data.js'
 
+const STREAK_COLORS = ['#ef4444', '#9f1239', '#8b5cf6', '#3b82f6', '#c026d3']
+
+// Fixed, so the streaks are the same on every visit (no layout jumps).
+const STREAKS = Array.from({ length: 18 }, (_, i) => {
+  const r = (n) => ((Math.sin(i * 97.13 + n * 13.7) + 1) / 2) // 0..1
+  return {
+    x: `${Math.round(r(1) * 115)}%`,
+    y: `${Math.round(r(6) * 90)}%`,
+    w: `${r(2) > 0.7 ? 2 : 1}px`,
+    len: `${Math.round(120 + r(3) * 220)}px`,
+    dur: `${(7 + r(4) * 9).toFixed(1)}s`,
+    delay: `${(-r(5) * 16).toFixed(1)}s`,
+    o: (0.35 + r(7) * 0.5).toFixed(2),
+    c: STREAK_COLORS[i % STREAK_COLORS.length],
+  }
+})
+
+function Backdrop() {
+  return (
+    <div className="backdrop" aria-hidden="true">
+      {STREAKS.map((s, i) => (
+        <span
+          key={i}
+          className="streak"
+          style={{
+            '--x': s.x,
+            '--y': s.y,
+            '--w': s.w,
+            '--len': s.len,
+            '--dur': s.dur,
+            '--delay': s.delay,
+            '--o': s.o,
+            '--c': s.c,
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
 function Nav() {
   return (
     <header className="nav">
@@ -124,6 +164,7 @@ function Contact() {
 export default function App() {
   return (
     <>
+      <Backdrop />
       <Nav />
       <main>
         <Hero />
